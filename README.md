@@ -20,7 +20,9 @@ All resources are in `us-east-1`:
 | IMDSv2 required | `http_tokens = "required"`, hop limit 1 |
 | Encryption at rest | Encrypted `gp3` root volume |
 
-The instance has a public IP address so that it can reach the SSM endpoints through the internet gateway. Inbound connections are not allowed by the security group. A private alternative would be to remove the public IP and use VPC endpoints or a NAT gateway.
+### Cost trade-off: public IP instead of a NAT gateway
+
+This is a personal lab that I pay for myself, so I keep costs to a minimum. The instance has a public IP address so that it can reach the SSM endpoints through the internet gateway without a NAT gateway. This is a deliberate workaround: the security group still allows no inbound connections. Outside a cost-constrained lab, I would place the instance in a private subnet and reach SSM through VPC endpoints or a NAT gateway.
 
 ## Usage
 
